@@ -4,18 +4,18 @@ Pandas로 CSV/Excel 성적을 검증하고 점수·등급·순위를 계산한 �
 
 ## 1. 환경 설정 (WSL Ubuntu)
 
-프로젝트 디렉터리에서 `uv init`으로 이미 생성한 프로젝트를 사용합니다. 가상환경 디렉터리는 `.venv`로 두며, 환경 이름은 프로젝트 이름 `grading`입니다.
+프로젝트를 내려받은 디렉터리에서 실행합니다. 가상환경 디렉터리는 `.venv`로 두며, 환경 이름은 프로젝트 이름 `grading`입니다.
 
 ```bash
-cd /home/kilroy/prj/grading
+cd grading
 uv sync
 ```
 
 처음부터 직접 만들 때의 최소 순서는 다음과 같습니다. 이미 `pyproject.toml`이 있다면 다시 `uv init`하지 않아도 됩니다.
 
 ```bash
-mkdir -p /home/kilroy/prj/grading/data
-cd /home/kilroy/prj/grading
+mkdir -p data
+cd grading
 uv init --name grading --package
 uv add streamlit pandas openpyxl xlrd
 uv add --dev pytest
@@ -26,7 +26,7 @@ uv sync
 
 ## 2. 입력 파일 및 DB 적재
 
-기본 원본 경로는 `/home/kilroy/prj/grading/data/scr.csv`입니다. CSV 파일뿐 아니라 실제 파일 내용이 XLS 또는 XLSX 형식인 입력도 자동 감지해 읽습니다. 학번 앞자리 0을 보존하도록 sid를 문자열로 읽습니다. CSV는 UTF-8/BOM 및 CP949 인코딩을 지원합니다.
+기본 원본 경로는 `data/scr.csv`입니다. CSV 파일뿐 아니라 실제 파일 내용이 XLS 또는 XLSX 형식인 입력도 자동 감지해 읽습니다. 학번 앞자리 0을 보존하도록 sid를 문자열로 읽습니다. CSV는 UTF-8/BOM 및 CP949 인코딩을 지원합니다.
 
 필수 열은 다음 7개입니다: `sid, name, dept, mid, fin, absent, hw`. 이름으로 조회 본인 확인이 필요하므로 `name` 열과 값은 필수이며, 이름 누락 시 적재가 거부됩니다. 추가 열은 무시되며 원본에 `att` 열이 있어도 absent 기준으로 다시 계산합니다.
 
